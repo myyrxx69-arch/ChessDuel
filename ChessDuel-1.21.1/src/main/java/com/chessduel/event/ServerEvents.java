@@ -6,7 +6,6 @@ import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -37,7 +36,7 @@ public final class ServerEvents {
         if (!(victim instanceof Mob mob) || victim.isDeadOrDying()) {
             return;
         }
-        if (!(source.getEntity() instanceof ServerPlayer player) || player instanceof FakePlayer || player.isSpectator()) {
+        if (!(source.getEntity() instanceof ServerPlayer player) || player.getClass() != ServerPlayer.class || player.isSpectator()) {
             return;
         }
         // Melee or ranged attack of a player on a mob: cancel the damage and start a chess duel.
